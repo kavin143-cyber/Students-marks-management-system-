@@ -1,0 +1,24 @@
+function validateStudent(name, regno, m, p, c) {
+
+    if (name.trim() === "" || regno.trim() === "") {
+        alert("Enter all student details");
+        return false;
+    }
+
+    if (students.some(s => s.regno === regno.trim())) {
+        alert("Register number already exists");
+        return false;
+    }
+
+    let marks = [m, p, c];
+
+    for (let mark of marks) {
+        if (mark === "" || Number(mark) < 0 ||
+            Number(mark) > 100) {
+            alert("Marks must be between 0 and 100");
+            return false;
+        }
+    }
+
+    return true;
+}
